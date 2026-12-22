@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>厦门游玩 · 给朋友的私藏清单</title>
+  <meta name="description" content="拍飞机、鼓浪屿、集美学村、上李水库……写给要来厦门的朋友的 6 个地方。" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ 顶部 Hero ============ -->
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">FOR MY FRIENDS · XIAMEN</p>
+      <h1 class="hero__title">厦门<span>游玩</span></h1>
+      <p class="hero__sub">六个地方，一半看海，一半闲逛。<br />都是我觉得值得走一趟的。</p>
+      <ul class="hero__meta">
+        <li><strong>6</strong> 个地方</li>
+        <li><strong>5</strong> 个免费</li>
+        <li><strong>1</strong> 个要买票</li>
+      </ul>
+    </div>
+
+    <!-- 装饰：海浪 + 小飞机 -->
+    <svg class="hero__wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,96 C240,40 420,140 720,96 C1020,52 1200,132 1440,84 L1440,160 L0,160 Z" fill="#f6f1e7" opacity="0.35"/>
+      <path d="M0,120 C260,72 460,152 760,116 C1060,80 1220,140 1440,108 L1440,160 L0,160 Z" fill="#f6f1e7"/>
+    </svg>
+
+    <svg class="hero__plane" viewBox="0 0 120 60" aria-hidden="true">
+      <path d="M4 34 L112 8 L74 32 L96 52 L66 40 L46 54 L44 38 Z" fill="currentColor"/>
+    </svg>
+  </header>
+
+  <main>
+    <!-- ============ 筛选栏 ============ -->
+    <nav class="filters" aria-label="按类型筛选">
+      <div class="filters__inner" role="tablist">
+        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="free" role="tab" aria-selected="false">免费</button>
+        <button class="chip" data-filter="paid" role="tab" aria-selected="false">要买票</button>
+        <button class="chip" data-filter="photo" role="tab" aria-selected="false">拍照出片</button>
+        <button class="chip" data-filter="sea" role="tab" aria-selected="false">看海</button>
+        <button class="chip" data-filter="stroll" role="tab" aria-selected="false">逛吃</button>
+      </div>
+    </nav>
+
+    <!-- ============ 景点卡片 ============ -->
+    <section class="spots" id="spots" aria-live="polite">
+
+      <!-- 01 拍飞机 -->
+      <article class="spot" data-tags="free photo">
+        <figure class="spot__cover">
+          <img src="img/01-plane.svg" alt="飞机低空掠过闽南寺庙" loading="lazy" />
+        </figure>
+        <div class="spot__head">
+          <span class="spot__num">01</span>
+          <div class="spot__badges">
+            <span class="badge badge--free">免费</span>
+            <span class="badge badge--urgent">限时 · 机场要搬了</span>
+          </div>
+        </div>
+        <h2 class="spot__title">拍飞机</h2>
+        <p class="spot__lead">飞机低空掠过寺庙屋顶，厦门很特别的一幕。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">地点</span>
+          <div class="spot__body">
+            <ul class="places">
+              <li>
+                <a href="https://uri.amap.com/search?keyword=%E6%B8%85%E6%B0%B4%E5%AE%AB%20%E5%8E%A6%E9%97%A8" target="_blank" rel="noopener">清水宫、朝天宫</a>
+                <span class="places__note">📷 飞机和闽南寺庙同框</span>
+              </li>
+              <li>
+                <a href="https://uri.amap.com/search?keyword=%E6%AE%BF%E5%89%8D%E7%AB%99%204%E5%8F%B7%E5%8F%A3%20%E5%8E%A6%E9%97%A8" target="_blank" rel="noopener">殿前 4 号口</a>
+                <span class="places__note">📷 出口往前走几百米，人和飞机同框</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="spot__note spot__note--warn">
+          <span class="note__icon">⏳</span>
+          <p>感觉你们会比较喜欢，但高崎机场 <strong>1 月 21 日</strong>就搬了，可能赶不上，想去要趁早。</p>
+        </div>
+      </article>
+
+      <!-- 02 鼓浪屿 -->
+      <article class="spot spot--featured" data-tags="paid photo sea">
+        <figure class="spot__cover">
+          <img src="img/02-gulangyu.svg" alt="鼓浪屿小岛与日光岩" loading="lazy" />
+        </figure>
+        <div class="spot__head">
+          <span class="spot__num">02</span>
+          <div class="spot__badges">
+            <span class="badge badge--paid">船票 + 景点票</span>
+            <span class="badge badge--walk">基本只能步行</span>
+          </div>
+        </div>
+        <h2 class="spot__title">鼓浪屿</h2>
+        <p class="spot__lead">厦门最有名的小岛，一个上去逛逛的地方，上面有些小洋房。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">船票</span>
+          <div class="spot__body">
+            <p><strong>35 元</strong>（返程免费），可以提前半个月买票。</p>
+            <div class="mini-row">
+              <button class="mini-btn" type="button" data-mini="屿见厦门">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>打开小程序「屿见厦门」</span>
+              </button>
+              <span class="mini-hint">点击复制名称，去微信搜索</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot__row">
+          <span class="spot__label">景点票</span>
+          <div class="spot__body">
+            <p>有单票和套票，可以提前 10 天左右买票。</p>
+            <div class="mini-row">
+              <button class="mini-btn" type="button" data-mini="鼓浪屿核心景点">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>打开小程序「鼓浪屿核心景点」</span>
+              </button>
+              <span class="mini-hint">点击复制名称，去微信搜索</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot__row">
+          <span class="spot__label">航线</span>
+          <div class="spot__body">
+            <div class="route">
+              <p><span class="route__tag">去程</span>东渡客运码头 → 三丘田码头</p>
+              <p><span class="route__tag route__tag--back">返程</span>三丘田码头 → 东渡客运码头 / 厦门轮渡码头</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot__row">
+          <span class="spot__label">值得去</span>
+          <div class="spot__body">
+            <ul class="highlights">
+              <li>
+                <span class="highlights__name">🏝️ 鼓浪屿管风琴艺术中心</span>
+                <span class="highlights__desc">听亚洲最大的管风琴演奏，还是很震撼的。</span>
+              </li>
+              <li>
+                <span class="highlights__name">🏝️ 日光岩</span>
+                <span class="highlights__desc">俯瞰整个小岛。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="spot__note">
+          <span class="note__icon">💬</span>
+          <p>当然，如果都上岛了，可以多逛逛。</p>
+        </div>
+      </article>
+
+      <!-- 03 中山路步行街 -->
+      <article class="spot" data-tags="free stroll">
+        <figure class="spot__cover">
+          <img src="img/03-zhongshanlu.svg" alt="中山路步行街骑楼" loading="lazy" />
+        </figure>
+        <div class="spot__head">
+          <span class="spot__num">03</span>
+          <div class="spot__badges">
+            <span class="badge badge--free">免费</span>
+          </div>
+        </div>
+        <h2 class="spot__title">中山路步行街</h2>
+        <p class="spot__lead">厦门著名景点，但其实不用特意去。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">顺便吃</span>
+          <div class="spot__body">
+            <p>这里有一家 <strong>朱富贵</strong>。如果从鼓浪屿下来，或者打算逛厦大—沙坡尾，可以来看看。</p>
+          </div>
+        </div>
+
+        <div class="spot__note">
+          <span class="note__icon">💬</span>
+          <p>没什么好逛的，不用为它单独排行程。</p>
+        </div>
+      </article>
+
+      <!-- 04 集美学村 -->
+      <article class="spot" data-tags="free photo sea stroll">
+        <figure class="spot__cover">
+          <img src="img/04-jimei.svg" alt="集美学村龙舟池与嘉庚建筑" loading="lazy" />
+        </figure>
+        <div class="spot__head">
+          <span class="spot__num">04</span>
+          <div class="spot__badges">
+            <span class="badge badge--free">免费</span>
+          </div>
+        </div>
+        <h2 class="spot__title">集美学村</h2>
+        <p class="spot__lead">一个开放的、类似大学城的地方，年轻人很多。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">看什么</span>
+          <div class="spot__body">
+            <ul class="highlights">
+              <li>
+                <span class="highlights__name">龙舟池</span>
+                <span class="highlights__desc">池边的嘉庚建筑非常美。</span>
+              </li>
+              <li>
+                <span class="highlights__name">海边一线</span>
+                <span class="highlights__desc">南堤公园 → 嘉庚公园 → 嘉庚文化广场，一条线的海边都特别漂亮。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="spot__row">
+          <span class="spot__label">怎么玩</span>
+          <div class="spot__body">
+            <p>有很多小店，很适合闲逛。租个电动车一路开很爽。</p>
+          </div>
+        </div>
+
+        <div class="spot__note">
+          <span class="note__icon">💬</span>
+          <p>适合留半天慢慢晃。</p>
+        </div>
+      </article>
+
+      <!-- 05 上李水库 -->
+      <article class="spot" data-tags="free photo">
+        <figure class="spot__cover">
+          <img src="img/05-shangli.svg" alt="上李水库大片草坪与野餐" loading="lazy" />
+        </figure>
+        <div class="spot__head">
+          <span class="spot__num">05</span>
+          <div class="spot__badges">
+            <span class="badge badge--free">免费</span>
+            <span class="badge badge--season">冬天有点冷</span>
+          </div>
+        </div>
+        <h2 class="spot__title">上李水库</h2>
+        <p class="spot__lead">一个特别漂亮的公园，以前是高尔夫球场，有大片草坪。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">怎么玩</span>
+          <div class="spot__body">
+            <p>适合去山姆买东西，带过来野餐。</p>
+          </div>
+        </div>
+
+        <div class="spot__note">
+          <span class="note__icon">💬</span>
+          <p>冬天应该有点冷，挑个有太阳的日子去。</p>
+        </div>
+      </article>
+
+      <!-- 06 狂荒之地 -->
+      <article class="spot" data-tags="paid photo">
+        <figure class="spot__cover">
+          <img src="img/06-kuanghuang.svg" alt="狂荒之地艺术装置" loading="lazy" />
+        </figure>
+        <div class="spot__head">
+          <span class="spot__num">06</span>
+          <div class="spot__badges">
+            <span class="badge badge--paid">约 30 元</span>
+          </div>
+        </div>
+        <h2 class="spot__title">狂荒之地</h2>
+        <p class="spot__lead">一个有很多艺术装置的地方。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">门票</span>
+          <div class="spot__body">
+            <p>大众点评买票，30 元左右。</p>
+          </div>
+        </div>
+
+        <div class="spot__row">
+          <span class="spot__label">地址</span>
+          <div class="spot__body">
+            <p>
+              <a class="place-link" href="https://uri.amap.com/search?keyword=%E7%8B%82%E8%8D%92%E4%B9%8B%E5%9C%B0%20%E9%9B%86%E7%BE%8E%E5%8C%BA%E8%AF%9A%E6%AF%85%E4%B8%9C%E8%B7%AF426-17" target="_blank" rel="noopener">集美区诚毅东路 426-17</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="spot__note">
+          <span class="note__icon">💬</span>
+          <p>还蛮有意思的，和集美学村同在集美，可以排在一起。</p>
+        </div>
+      </article>
+
+      <!-- 空状态 -->
+      <p class="empty" id="empty" hidden>这个分类下暂时没有地方，换一个看看？</p>
+    </section>
+
+    <!-- ============ 小贴士 ============ -->
+    <section class="tips">
+      <h2 class="tips__title">出发前看一眼</h2>
+      <ul class="tips__list">
+        <li><span>🎫</span><p><strong>船票要提前订</strong>　鼓浪屿船票走「屿见厦门」，最早可提前半个月；景点票走「鼓浪屿核心景点」，提前 10 天左右。</p></li>
+        <li><span>✈️</span><p><strong>拍飞机有时效</strong>　高崎机场 1 月 21 日搬迁，想拍的话尽早安排。</p></li>
+        <li><span>🚲</span><p><strong>集美适合租电动车</strong>　学村一带租辆车，沿着海边一路开很舒服。</p></li>
+        <li><span>🧺</span><p><strong>上李水库适合野餐</strong>　先去山姆买点吃的再过去，冬天记得带件外套。</p></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>票价与开放时间请以小程序 / 现场为准。</p>
+    <p class="footer__sign">厦门见 🌊</p>
+  </footer>
+
+  <!-- 复制提示 toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="中山路步行街骑楼">
+  <defs>
+    <linearGradient id="zsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfd9e6"/>
+      <stop offset="60%" stop-color="#f2e2cf"/>
+      <stop offset="100%" stop-color="#f8e6c8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#zsky)"/>
+  <circle cx="660" cy="80" r="40" fill="#ffbd85" opacity=".7"/>
+
+  <!-- 街面 -->
+  <path d="M0 360 L800 360 L800 420 L0 420 Z" fill="#d8c7ac"/>
+
+  <!-- 左侧骑楼一排 -->
+  <g>
+    <!-- 远处楼房 -->
+    <rect x="20" y="150" width="150" height="210" fill="#e8d7c0"/>
+    <rect x="20" y="150" width="150" height="16" fill="#c9553d"/>
+    <g fill="#8fb3bd">
+      <rect x="42" y="186" width="30" height="42" rx="3"/>
+      <rect x="86" y="186" width="30" height="42" rx="3"/>
+      <rect x="130" y="186" width="30" height="42" rx="3"/>
+      <rect x="42" y="250" width="30" height="42" rx="3"/>
+      <rect x="86" y="250" width="30" height="42" rx="3"/>
+      <rect x="130" y="250" width="30" height="42" rx="3"/>
+    </g>
+    <!-- 骑楼拱廊 -->
+    <path d="M20 330 Q58 296 96 330 L96 360 L20 360 Z" fill="#c9b79c"/>
+    <path d="M104 330 Q142 296 180 330 L180 360 L104 360 Z" fill="#c9b79c"/>
+  </g>
+
+  <!-- 右侧骑楼 -->
+  <g>
+    <rect x="560" y="176" width="220" height="184" fill="#f2e3cd"/>
+    <rect x="560" y="176" width="220" height="16" fill="#c9553d"/>
+    <g fill="#8fb3bd">
+      <rect x="584" y="212" width="32" height="44" rx="3"/>
+      <rect x="632" y="212" width="32" height="44" rx="3"/>
+      <rect x="680" y="212" width="32" height="44" rx="3"/>
+      <rect x="728" y="212" width="32" height="44" rx="3"/>
+      <rect x="604" y="276" width="36" height="40" rx="3"/>
+      <rect x="664" y="276" width="36" height="40" rx="3"/>
+      <rect x="724" y="276" width="36" height="40" rx="3"/>
+    </g>
+  </g>
+
+  <!-- 中景建筑 -->
+  <rect x="250" y="210" width="140" height="150" fill="#f0dfc6"/>
+  <path d="M250 210 L320 176 L390 210 Z" fill="#c9553d"/>
+  <g fill="#8fb3bd">
+    <rect x="274" y="238" width="26" height="34" rx="3"/>
+    <rect x="316" y="238" width="26" height="34" rx="3"/>
+    <rect x="358" y="238" width="26" height="34" rx="3"/>
+  </g>
+
+  <!-- 招牌 -->
+  <g transform="translate(262 116)">
+    <rect x="0" y="0" width="120" height="46" rx="8" fill="#8f2f1f"/>
+    <text x="60" y="31" text-anchor="middle" font-family="Songti SC, serif" font-size="24" fill="#ffd9a8">中 山 路</text>
+  </g>
+
+  <!-- 灯笼 -->
+  <g>
+    <line x1="600" y1="200" x2="600" y2="226" stroke="#8a6a4a" stroke-width="2"/>
+    <ellipse cx="600" cy="240" rx="14" ry="17" fill="#e8735a"/>
+    <line x1="760" y1="200" x2="760" y2="226" stroke="#8a6a4a" stroke-width="2"/>
+    <ellipse cx="760" cy="240" rx="14" ry="17" fill="#e8735a"/>
+    <line x1="150" y1="180" x2="150" y2="204" stroke="#8a6a4a" stroke-width="2"/>
+    <ellipse cx="150" cy="218" rx="12" ry="15" fill="#e8735a"/>
+  </g>
+
+  <!-- 行人剪影 -->
+  <g fill="#7d6b55" opacity=".55">
+    <circle cx="420" cy="336" r="10"/>
+    <path d="M410 346 q10 -6 20 0 l4 34 l-8 0 l-6 -20 l-6 20 l-8 0 Z"/>
+    <circle cx="470" cy="348" r="8"/>
+    <path d="M462 356 q8 -5 16 0 l3 28 l-6 0 l-5 -16 l-5 16 l-6 0 Z"/>
+  </g>
+</svg>

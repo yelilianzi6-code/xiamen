@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="狂荒之地艺术装置">
+  <defs>
+    <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9b7d6"/>
+      <stop offset="55%" stop-color="#f0d2c4"/>
+      <stop offset="100%" stop-color="#f7e4c2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="420" fill="url(#ksky)"/>
+  <circle cx="150" cy="110" r="50" fill="#ffe0a8" opacity=".8"/>
+
+  <!-- 地面 -->
+  <path d="M0 340 L800 340 L800 420 L0 420 Z" fill="#c9a98a"/>
+  <path d="M0 340 Q200 322 400 340 Q600 356 800 336 L800 360 Q600 376 400 362 Q200 350 0 360 Z" fill="#b8936f" opacity=".6"/>
+
+  <!-- 装置1：红色拱门 -->
+  <g transform="translate(90 150)">
+    <path d="M0 190 L0 60 Q60 -20 120 60 L120 190 L84 190 L84 76 Q60 34 36 76 L36 190 Z" fill="#c9553d"/>
+    <path d="M0 60 Q60 -20 120 60" stroke="#8f2f1f" stroke-width="6" fill="none"/>
+  </g>
+
+  <!-- 装置2：蓝色几何框 -->
+  <g transform="translate(250 170)">
+    <rect x="0" y="20" width="110" height="150" fill="none" stroke="#3f7d92" stroke-width="10"/>
+    <rect x="26" y="60" width="60" height="110" fill="#a8d3dc" opacity=".7"/>
+    <circle cx="56" cy="120" r="20" fill="#f0b23f"/>
+  </g>
+
+  <!-- 装置3：黄色圆环叠 -->
+  <g transform="translate(430 120)">
+    <circle cx="60" cy="80" r="64" fill="none" stroke="#f0b23f" stroke-width="14"/>
+    <circle cx="60" cy="80" r="34" fill="none" stroke="#e8735a" stroke-width="10"/>
+    <circle cx="60" cy="80" r="12" fill="#c9553d"/>
+    <rect x="52" y="144" width="16" height="86" fill="#8a6a4a"/>
+  </g>
+
+  <!-- 装置4：白色阶梯雕塑 -->
+  <g transform="translate(560 190)">
+    <rect x="0" y="140" width="120" height="24" fill="#f6f1e7"/>
+    <rect x="14" y="112" width="92" height="24" fill="#efe7d8"/>
+    <rect x="28" y="84" width="64" height="24" fill="#f6f1e7"/>
+    <rect x="42" y="56" width="36" height="24" fill="#efe7d8"/>
+  </g>
+
+  <!-- 装置5：紫粉色气球塔 -->
+  <g transform="translate(700 150)">
+    <line x1="24" y1="60" x2="24" y2="190" stroke="#8a6a4a" stroke-width="3"/>
+    <circle cx="24" cy="34" r="26" fill="#e8735a" opacity=".9"/>
+    <circle cx="0" cy="0" r="0"/>
+  </g>
+
+  <!-- 小树 -->
+  <g fill="#4f7d5e">
+    <circle cx="760" cy="286" r="24"/>
+    <rect x="756" y="300" width="8" height="46" fill="#7a5a3a"/>
+  </g>
+</svg>
