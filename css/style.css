@@ -355,6 +355,15 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
   letter-spacing: .02em;
 }
 
+.spot__title small {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-mute);
+  letter-spacing: .04em;
+  margin-left: 6px;
+}
+
 .spot__lead {
   margin-top: 6px;
   color: var(--ink-soft);
