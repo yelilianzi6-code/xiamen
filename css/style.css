@@ -202,26 +202,16 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.spot--featured {
-  background:
-    linear-gradient(var(--white), var(--white)) padding-box,
-    linear-gradient(135deg, var(--sea), var(--coral)) border-box;
-  border: 2px solid transparent;
-  padding-top: 0;
-  overflow: hidden;
-}
-
-/* 封面图 */
 .spot__cover {
   margin: calc(var(--spot-pad) * -1) calc(var(--spot-pad) * -1) 20px;
   aspect-ratio: 800 / 420;
   overflow: hidden;
   background: var(--sand-deep);
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: relative;
 }
 
-.spot--featured .spot__cover {
-  border-radius: 18px 18px 0 0;
-}
+.spot--featured .spot__cover { border-radius: 18px 18px 0 0; }
 
 .spot__cover img {
   display: block;
@@ -232,6 +222,30 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
 }
 
 .spot:hover .spot__cover img { transform: scale(1.03); }
+
+/* 封面占位：等你自己放图 */
+.spot__cover--placeholder {
+  border: 2px dashed var(--line);
+  border-bottom: none;
+  background: var(--sand);
+}
+
+.spot__cover--placeholder:has(img) { border: none; }
+.spot__cover--placeholder:has(img)::after { content: none; }
+
+.spot__cover--placeholder::after {
+  content: "图片位置 · 待补图";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-mute);
+  font-size: 13.5px;
+  letter-spacing: .06em;
+}
+
+.spot__cover--placeholder img { width: 100%; height: 100%; object-fit: cover; }
 
 /* 小程序按钮 */
 .mini-row {
@@ -331,6 +345,7 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
 .badge--urgent  { background: var(--coral-light); color: #c0442b; }
 .badge--walk    { background: var(--sea-light); color: var(--sea-deep); }
 .badge--season  { background: #e9edf7; color: #44579a; }
+.badge--food    { background: #fbe7e1; color: #a8452e; }
 
 .spot__title {
   font-family: var(--font-serif);
