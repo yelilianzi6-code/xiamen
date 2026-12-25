@@ -555,11 +555,15 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
  scroll-snap-align: start;
 }
 
-/*图片宽度 =容器宽度，高度按原比例 */
+/*图片宽度 =容器宽度，高度按原比例，居中铺满 */
 .carousel__slide img {
  display: block;
  width:100%;
+ max-width:100%;
  height: auto;
+ margin: 0 auto;
+ object-fit: cover;
+ object-position: center;
 }
 
 .carousel img { transition: none; }
