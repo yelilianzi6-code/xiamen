@@ -117,6 +117,11 @@
 
     var index = 0;
     var scrollTimer = null;
+    var userInteracted = false;
+
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (ev) {
+      track.addEventListener(ev, function () { userInteracted = true; }, { passive: true });
+    });
 
     slides.forEach(function (_, i) {
       var dot = document.createElement('button');
@@ -142,6 +147,13 @@
         if (h > max) max = h;
       });
       if (max > 0) track.style.height = max + 'px';
+      // 图片陆续加载/高度变化时，防止浏览器把初始位置吸附到后面的幻灯片
+      if (!userInteracted && index === 0) track.scrollLeft = 0;
+    }
+
+    function resetToFirst() {
+      if (userInteracted || index !== 0) return;
+      track.scrollLeft = 0;
     }
 
     function go(i) {
@@ -179,7 +191,11 @@
     });
 
     window.addEventListener('resize', syncHeight);
+    track.scrollLeft = 0;
     syncHeight();
+    requestAnimationFrame(resetToFirst);
+    setTimeout(resetToFirst, 60);
+    setTimeout(resetToFirst, 250);
   }
 
   // 卡片流里的轮播不初始化（只显示第一张图）；其它位置的轮播直接初始化
