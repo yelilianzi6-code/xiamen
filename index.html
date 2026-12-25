@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225j" />
+  <link rel="stylesheet" href="css/style.css?v=20261225k" />
 </head>
 <body>
 
@@ -613,7 +613,21 @@
 
       <!-- 10 黄厝海滩 -->
       <article class="spot" data-tags="free sea photo">
-        <figure class="spot__cover spot__cover--placeholder">
+        <figure class="spot__cover carousel" aria-label="黄厝海滩照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/huangcuo-1.webp" alt="黄厝海滩日落与灯塔" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/huangcuo-2.webp" alt="黄厝海滩蓝调时刻与棕榈" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/huangcuo-3.webp" alt="黄厝海滩白天的沙滩" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">10</span>
@@ -685,7 +699,18 @@
 
       <!-- 12 好店分享 -->
       <article class="spot" data-tags="free stroll">
-        <figure class="spot__cover spot__cover--placeholder">
+        <figure class="spot__cover carousel" aria-label="好店分享照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/shops-1.webp" alt="猜火车汉堡" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/shops-2.webp" alt="开熏RTS 美式熏肉" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">12</span>
@@ -757,6 +782,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225j"></script>
+  <script src="js/main.js?v=20261225k"></script>
 </body>
 </html>
