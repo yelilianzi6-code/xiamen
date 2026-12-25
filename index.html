@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225h" />
+  <link rel="stylesheet" href="css/style.css?v=20261225i" />
 </head>
 <body>
 
@@ -495,7 +495,21 @@
 
       <!-- 08 沙坡尾 -->
       <article class="spot" data-tags="free photo stroll">
-        <figure class="spot__cover spot__cover--placeholder">
+        <figure class="spot__cover carousel" aria-label="沙坡尾照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/shapowei-1.webp" alt="沙坡尾街景与涂鸦墙" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/shapowei-2.webp" alt="沙坡尾大学路街景" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/shapowei-3.webp" alt="从露台看对岸的避风坞" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">08</span>
@@ -504,7 +518,23 @@
           </div>
         </div>
         <h2 class="spot__title">沙坡尾</h2>
-        <p class="spot__lead">厦门著名景点，一个有很多小店的区域。</p>
+        <p class="spot__lead">厦门著名景点，一个有很多小店的区域，分为艺术西区和大学路。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">怎么逛</span>
+          <div class="spot__body">
+            <ul class="highlights">
+              <li>
+                <span class="highlights__name"><a href="https://maps.apple.com/?ll=24.437609,118.087587&q=%E6%B2%99%E5%9D%A1%E5%B0%BE%E8%89%BA%E6%9C%AF%E8%A5%BF%E5%8C%BA" target="_blank" rel="noopener">艺术西区</a></span>
+                <span class="highlights__desc">一个小街市，最主要是爬到最上面有一个露台，可以拍到对岸的避风坞。但这个比较看天气，天气不好看起来破破的。</span>
+              </li>
+              <li>
+                <span class="highlights__name"><a href="https://maps.apple.com/?ll=24.437601,118.088367&q=%E6%B2%99%E5%9D%A1%E5%B0%BE%E5%A4%A7%E5%AD%A6%E8%B7%AF" target="_blank" rel="noopener">大学路</a></span>
+                <span class="highlights__desc">有些吃的和一些小店。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <div class="spot__row">
           <span class="spot__label">拍照</span>
@@ -702,6 +732,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225h"></script>
+  <script src="js/main.js?v=20261225i"></script>
 </body>
 </html>
