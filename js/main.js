@@ -145,35 +145,3 @@
  });
  });
 })();
-
-//4)轮播图片比例自动适配：取所有图片里比例最“极端”的那张作为统一容器比例；
-//之后往任何 .carousel里加图片，都会自动重新适配，图片以 contain完整显示。
-(function () {
- function fitCarousel(root) {
- var imgs = root.querySelectorAll('.carousel__slide img');
- if (!imgs.length) return;
- var ratios = [];
- function collect(img) {
- if (img.naturalWidth && img.naturalHeight) ratios.push(img.naturalWidth / img.naturalHeight);
- }
- function apply() {
- if (!ratios.length) return;
- var sorted = ratios.slice().sort(function (a, b) { return a - b; });
- var median = sorted[Math.floor(sorted.length /2)];
- var chosen = sorted[0];
- sorted.forEach(function (r) {
- if (Math.abs(r - median) > Math.abs(chosen - median)) chosen = r;
- });
- root.style.aspectRatio = String(chosen);
- }
- imgs.forEach(function (img) {
- if (img.complete && img.naturalWidth) {
- collect(img);
- } else {
- img.addEventListener('load', function () { collect(img); apply(); });
- }
- });
- apply();
- }
- document.querySelectorAll('.carousel').forEach(fitCarousel);
-})();
