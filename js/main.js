@@ -134,18 +134,20 @@
       });
     }
 
+    // 高度固定为整组图片里最高的一张；较矮的图片在框内垂直居中，上下留白
     function syncHeight() {
-      var s = slides[index];
-      if (!s) return;
-      var h = s.offsetHeight;
-      if (h > 0) track.style.height = h + 'px';
+      var max = 0;
+      slides.forEach(function (s) {
+        var h = s.offsetHeight;
+        if (h > max) max = h;
+      });
+      if (max > 0) track.style.height = max + 'px';
     }
 
     function go(i) {
       index = (i + slides.length) % slides.length;
       track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
       update();
-      syncHeight();
     }
 
     track.addEventListener('scroll', function () {
@@ -155,7 +157,6 @@
         if (i !== index) {
           index = i;
           update();
-          syncHeight();
         }
       }, 80);
     }, { passive: true });
@@ -200,6 +201,10 @@
     clone.classList.remove('is-hidden');
     clone.removeAttribute('role');
     clone.removeAttribute('tabindex');
+    // 弹层打开时立即加载整组图片，便于算出最高图片的高度
+    clone.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('loading', 'eager');
+    });
     modalBody.appendChild(clone);
 
     modal.classList.add('is-open');
