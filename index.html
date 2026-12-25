@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225i" />
+  <link rel="stylesheet" href="css/style.css?v=20261225j" />
 </head>
 <body>
 
@@ -563,7 +563,24 @@
 
       <!-- 09 退化公园 -->
       <article class="spot" data-tags="free photo stroll">
-        <figure class="spot__cover spot__cover--placeholder">
+        <figure class="spot__cover carousel" aria-label="退化公园照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/tuihua-1.webp" alt="退化公园 DVLN PaRK 墙面招牌" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/tuihua-2.webp" alt="退化公园的竹林小院" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/tuihua-3.webp" alt="退化公园里的即兴吃饭小店" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/tuihua-4.webp" alt="退化公园街区俯瞰" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">09</span>
@@ -572,7 +589,14 @@
           </div>
         </div>
         <h2 class="spot__title">退化公园</h2>
-        <p class="spot__lead">有一楼和六楼两层，是比较潮、有废土风的一个街区，小小的但是潮人还蛮多。里面几家店都挺好吃的。</p>
+        <p class="spot__lead">非常小众文艺的街区。有一楼和六楼两层，是比较潮、有废土风的一个街区，小小的但是潮人还蛮多。里面几家店都挺好吃的。</p>
+
+        <div class="spot__row">
+          <span class="spot__label">同系列</span>
+          <div class="spot__body">
+            <p>同一个开发商还有另一个项目「退化村」，会稍微大一点，但是很远不建议前往。</p>
+          </div>
+        </div>
 
         <div class="spot__row">
           <span class="spot__label">位置</span>
@@ -716,6 +740,7 @@
   <footer class="footer">
     <p>票价与开放时间请以小程序 / 现场为准。</p>
     <p class="footer__sign">厦门见 🌊</p>
+    <p class="footer__note">因为我懒得翻相册所以直接去某软件找了些比较符合实际的图</p>
   </footer>
 
   <!-- 详情弹层 -->
@@ -732,6 +757,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225i"></script>
+  <script src="js/main.js?v=20261225j"></script>
 </body>
 </html>

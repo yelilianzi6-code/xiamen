@@ -840,3 +840,10 @@ body.modal-open { overflow: hidden; }
 /* 只有一张图的轮播：隐藏箭头和圆点 */
 .carousel--single .carousel__btn,
 .carousel--single .carousel__dots { display: none; }
+
+.footer__note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: .02em;
+}
