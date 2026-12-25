@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225c" />
+  <link rel="stylesheet" href="css/style.css?v=20261225d" />
 </head>
 <body>
 
@@ -110,6 +110,9 @@
               <img src="img/gulangyu-2.jpg" alt="鼓浪屿各码头的游客航线乘船信息" />
             </div>
             <div class="carousel__slide">
+              <img src="img/gulangyu-4.jpg" alt="鼓浪屿管风琴艺术中心内部" />
+            </div>
+            <div class="carousel__slide">
               <img src="img/gulangyu-3.jpg" alt="鼓浪屿管风琴艺术中心讲解演奏时间" />
             </div>
           </div>
@@ -189,8 +192,21 @@
 
       <!-- 03 中山路步行街 -->
       <article class="spot" data-tags="free stroll">
-        <figure class="spot__cover">
-          <img src="img/03-zhongshanlu.svg" alt="中山路步行街骑楼"  />
+        <figure class="spot__cover carousel" aria-label="中山路步行街照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/zhongshanlu-1.jpg" alt="中山路街景与骑楼" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/zhongshanlu-2.jpg" alt="中山路步行街店铺与招牌" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/zhongshanlu-3.jpg" alt="中山路骑楼街景" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">03</span>
@@ -216,8 +232,27 @@
 
       <!-- 04 集美学村 -->
       <article class="spot" data-tags="free photo sea stroll">
-        <figure class="spot__cover spot__cover--photo">
-          <img src="img/jimei-1.jpg" alt="集美学村 citywalk 路线图" />
+        <figure class="spot__cover carousel" aria-label="集美学村照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/jimei-1.jpg" alt="集美龙舟池边的嘉庚建筑" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/jimei-2.jpg" alt="集美海边公园与跨海大桥" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/jimei-3.jpg" alt="集美鳌园海边纪念塔" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/jimei-4.jpg" alt="集美海边步道" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/jimei-5.jpg" alt="集美嘉庚建筑夜景" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">04</span>
@@ -239,6 +274,14 @@
               <li>
                 <span class="highlights__name">海边一线</span>
                 <span class="highlights__desc"><a href="https://maps.apple.com/?ll=24.563257,118.097343&q=%E5%8D%97%E5%A0%A4%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">南堤公园</a> → <a href="https://maps.apple.com/?ll=24.566135,118.106322&q=%E5%98%89%E5%BA%9A%E5%85%AC%E5%9B%AD" target="_blank" rel="noopener">嘉庚公园</a> → <a href="https://maps.apple.com/?ll=24.569115,118.107042&q=%E5%98%89%E5%BA%9A%E6%96%87%E5%8C%96%E5%B9%BF%E5%9C%BA" target="_blank" rel="noopener">嘉庚文化广场</a>，一条线的海边都特别漂亮。</span>
+              </li>
+              <li>
+                <span class="highlights__name"><a href="https://maps.apple.com/?ll=24.570271,118.105793&q=%E9%9B%86%E7%BE%8E%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener">集美大社</a></span>
+                <span class="highlights__desc">一条街，有很多小店，女生爱逛和拍照。</span>
+              </li>
+              <li>
+                <span class="highlights__name"><a href="https://maps.apple.com/?ll=24.569000,118.104500&q=%E6%A5%9A%E9%9B%A8%E8%8D%A8%E5%AE%B6%20%E9%9B%86%E7%BE%8E%E5%A4%A7%E7%A4%BE" target="_blank" rel="noopener">楚雨荨家</a></span>
+                <span class="highlights__desc">想去的话可以顺便去一下，在一个小巷子里，很小进不去，可以打卡。</span>
               </li>
             </ul>
           </div>
@@ -587,6 +630,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225c"></script>
+  <script src="js/main.js?v=20261225d"></script>
 </body>
 </html>

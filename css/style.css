@@ -537,10 +537,12 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
  width:100%;
  height: auto;
  overflow-x: auto;
+ overflow-y: hidden;
  scroll-snap-type: x mandatory;
  scroll-behavior: smooth;
  -webkit-overflow-scrolling: touch;
  scrollbar-width: none;
+ transition: height .25s ease;
 }
 
 .carousel__track::-webkit-scrollbar { display: none; }
