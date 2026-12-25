@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225b" />
+  <link rel="stylesheet" href="css/style.css?v=20261225c" />
 </head>
 <body>
 
@@ -101,8 +101,21 @@
 
       <!-- 02 鼓浪屿 -->
       <article class="spot spot--featured" data-tags="paid photo sea">
-        <figure class="spot__cover">
-          <img src="img/02-gulangyu.svg" alt="鼓浪屿小岛与日光岩"  />
+<figure class="spot__cover carousel" aria-label="鼓浪屿照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/gulangyu-1.jpg" alt="从日光岩俯瞰鼓浪屿与厦门岛" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/gulangyu-2.jpg" alt="鼓浪屿各码头的游客航线乘船信息" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/gulangyu-3.jpg" alt="鼓浪屿管风琴艺术中心讲解演奏时间" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">02</span>
@@ -203,8 +216,8 @@
 
       <!-- 04 集美学村 -->
       <article class="spot" data-tags="free photo sea stroll">
-        <figure class="spot__cover">
-          <img src="img/04-jimei.svg" alt="集美学村龙舟池与嘉庚建筑"  />
+        <figure class="spot__cover spot__cover--photo">
+          <img src="img/jimei-1.jpg" alt="集美学村 citywalk 路线图" />
         </figure>
         <div class="spot__head">
           <span class="spot__num">04</span>
@@ -246,8 +259,8 @@
 
       <!-- 05 上李水库 -->
       <article class="spot" data-tags="free photo">
-        <figure class="spot__cover">
-          <img src="img/05-shangli.svg" alt="上李水库大片草坪与野餐"  />
+        <figure class="spot__cover spot__cover--photo">
+          <img src="img/shangli-1.jpg" alt="上李水库大片草坪" />
         </figure>
         <div class="spot__head">
           <span class="spot__num">05</span>
@@ -274,8 +287,8 @@
 
       <!-- 06 狂荒之地 -->
       <article class="spot" data-tags="paid photo">
-        <figure class="spot__cover">
-          <img src="img/06-kuanghuang.svg" alt="狂荒之地艺术装置"  />
+        <figure class="spot__cover spot__cover--photo">
+          <img src="img/kuanghuang-1.jpg" alt="狂荒之地 WILD WOOD 艺术装置" />
         </figure>
         <div class="spot__head">
           <span class="spot__num">06</span>
@@ -574,6 +587,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225b"></script>
+  <script src="js/main.js?v=20261225c"></script>
 </body>
 </html>

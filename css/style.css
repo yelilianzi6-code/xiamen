@@ -616,3 +616,20 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
 }
 
 .carousel__dot.is-active { width:20px; border-radius:4px; background: #fff; }
+
+/* 单张照片封面：宽度撑满，高度按图片比例 */
+.spot__cover--photo {
+ aspect-ratio: auto;
+ height: auto;
+ overflow: hidden;
+}
+
+.spot__cover--photo img {
+ display: block;
+ width:100%;
+ max-width:100%;
+ height: auto;
+ margin: 0 auto;
+ object-fit: cover;
+ object-position: center;
+}
