@@ -1,90 +1,93 @@
-// 1) 筛选逻辑：按 data-tags 过滤卡片
+// 厦门游玩 · 交互脚本
 (function () {
-  const chips = document.querySelectorAll('.chip');
-  const spots = document.querySelectorAll('.spot');
-  const empty = document.getElementById('empty');
+  // 1) 筛选逻辑：按 data-tags 过滤卡片
+  (function () {
+    var chips = document.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('.spots > .spot');
+    var empty = document.getElementById('empty');
 
-  function applyFilter(filter) {
-    let visible = 0;
+    function applyFilter(filter) {
+      var visible = 0;
 
-    spots.forEach(function (spot) {
-      const tags = (spot.dataset.tags || '').split(/\s+/);
-      const show = filter === 'all' || tags.includes(filter);
+      cards.forEach(function (card) {
+        var tags = (card.dataset.tags || '').split(/\s+/);
+        var show = filter === 'all' || tags.indexOf(filter) !== -1;
 
-      spot.classList.toggle('is-hidden', !show);
+        card.classList.toggle('is-hidden', !show);
 
-      if (show) {
-        visible++;
-        // 重新触发入场动画
-        spot.style.animation = 'none';
-        void spot.offsetWidth;
-        spot.style.animation = '';
+        if (show) {
+          visible++;
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = '';
+        }
+      });
+
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) {
+          c.classList.remove('is-active');
+          c.setAttribute('aria-selected', 'false');
+        });
+        chip.classList.add('is-active');
+        chip.setAttribute('aria-selected', 'true');
+
+        applyFilter(chip.dataset.filter);
+      });
+    });
+  })();
+
+  // 2) Toast + 小程序按钮（事件委托，弹层里的克隆按钮也能用）
+  (function () {
+    var toast = document.getElementById('toast');
+    var timer = null;
+
+    function showToast(text) {
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add('is-show');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        toast.classList.remove('is-show');
+      }, 2400);
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        /* 忽略 */
       }
-    });
-
-    if (empty) empty.hidden = visible !== 0;
-  }
-
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) {
-        c.classList.remove('is-active');
-        c.setAttribute('aria-selected', 'false');
-      });
-      chip.classList.add('is-active');
-      chip.setAttribute('aria-selected', 'true');
-
-      applyFilter(chip.dataset.filter);
-    });
-  });
-})();
-
-// 2) 小程序按钮：网页无法直接拉起小程序，改为复制名称 + 引导微信搜索
-(function () {
-  const toast = document.getElementById('toast');
-  let timer = null;
-
-  function showToast(text) {
-    if (!toast) return;
-    toast.textContent = text;
-    toast.classList.add('is-show');
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-      toast.classList.remove('is-show');
-    }, 2400);
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return legacyCopy(text);
-      });
     }
-    return Promise.resolve(legacyCopy(text));
-  }
 
-  function legacyCopy(text) {
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    } catch (e) {
-      /* 忽略 */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(function () {
+          return legacyCopy(text);
+        });
+      }
+      return Promise.resolve(legacyCopy(text));
     }
-  }
 
-  document.querySelectorAll('.mini-btn').forEach(function (btn) {
-    const labelSpan = btn.querySelector('span');
-    const originalLabel = labelSpan ? labelSpan.textContent : btn.textContent;
-    const name = btn.dataset.mini;
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.mini-btn') : null;
+      if (!btn) return;
 
-    btn.addEventListener('click', function () {
+      var labelSpan = btn.querySelector('span');
+      var originalLabel = labelSpan ? labelSpan.textContent : btn.textContent;
+      var name = btn.dataset.mini;
+
       copyText(name).then(function () {
         if (labelSpan) labelSpan.textContent = '已复制「' + name + '」';
         btn.classList.add('is-copied');
@@ -96,68 +99,159 @@
         }, 2600);
       });
     });
-  });
-})();
+  })();
 
-//3)图片轮播：左右按钮 +指示点 +手指滑动（原生 scroll-snap）
-(function () {
- document.querySelectorAll('.carousel').forEach(function (root) {
- var track = root.querySelector('.carousel__track');
- var slides = track ? track.querySelectorAll('.carousel__slide') : [];
- var dotsWrap = root.querySelector('[data-carousel-dots]');
- var prev = root.querySelector('.carousel__btn--prev');
- var next = root.querySelector('.carousel__btn--next');
- if (!track || slides.length ===0) return;
- var index =0;
- var scrollTimer = null;
- slides.forEach(function (_, i) {
- var dot = document.createElement('button');
- dot.type = 'button';
- dot.className = 'carousel__dot' + (i ===0 ? ' is-active' : '');
- dot.setAttribute('aria-label', '第 ' + (i +1) + '张');
- dot.addEventListener('click', function () { go(i); });
- if (dotsWrap) dotsWrap.appendChild(dot);
- });
- function update() {
- if (!dotsWrap) return;
- dotsWrap.querySelectorAll('.carousel__dot').forEach(function (d, i) {
- d.classList.toggle('is-active', i === index);
- });
- }
- function syncHeight() {
- var s = slides[index];
- if (!s) return;
- var h = s.offsetHeight;
- if (h > 0) track.style.height = h + 'px';
- }
- function go(i) {
- index = (i + slides.length) % slides.length;
- track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
- update();
- syncHeight();
- }
- track.addEventListener('scroll', function () {
- clearTimeout(scrollTimer);
- scrollTimer = setTimeout(function () {
- var i = Math.round(track.scrollLeft / track.clientWidth);
- if (i !== index) { index = i; update(); syncHeight(); }
- },80);
- }, { passive: true });
- if (prev) prev.addEventListener('click', function () { go(index -1); });
- if (next) next.addEventListener('click', function () { go(index +1); });
- root.setAttribute('tabindex', '0');
- root.addEventListener('keydown', function (e) {
- if (e.key === 'ArrowLeft') go(index -1);
- if (e.key === 'ArrowRight') go(index +1);
- });
- slides.forEach(function (s) {
- var img = s.querySelector('img');
- if (img) {
- if (img.complete && img.naturalWidth) syncHeight();
- else img.addEventListener('load', syncHeight);
- }
- });
- window.addEventListener('resize', syncHeight);
- syncHeight();
- });
+  // 3) 图片轮播：左右按钮 + 指示点 + 手指滑动（原生 scroll-snap）
+  function initCarousel(root) {
+    if (!root || root.dataset.carouselReady) return;
+    root.dataset.carouselReady = '1';
+
+    var track = root.querySelector('.carousel__track');
+    var slides = track ? track.querySelectorAll('.carousel__slide') : [];
+    var dotsWrap = root.querySelector('[data-carousel-dots]');
+    var prev = root.querySelector('.carousel__btn--prev');
+    var next = root.querySelector('.carousel__btn--next');
+    if (!track || slides.length === 0) return;
+
+    var index = 0;
+    var scrollTimer = null;
+
+    slides.forEach(function (_, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel__dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', '第 ' + (i + 1) + '张');
+      dot.addEventListener('click', function () { go(i); });
+      if (dotsWrap) dotsWrap.appendChild(dot);
+    });
+
+    function update() {
+      if (!dotsWrap) return;
+      dotsWrap.querySelectorAll('.carousel__dot').forEach(function (d, i) {
+        d.classList.toggle('is-active', i === index);
+      });
+    }
+
+    function syncHeight() {
+      var s = slides[index];
+      if (!s) return;
+      var h = s.offsetHeight;
+      if (h > 0) track.style.height = h + 'px';
+    }
+
+    function go(i) {
+      index = (i + slides.length) % slides.length;
+      track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
+      update();
+      syncHeight();
+    }
+
+    track.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(function () {
+        var i = Math.round(track.scrollLeft / track.clientWidth);
+        if (i !== index) {
+          index = i;
+          update();
+          syncHeight();
+        }
+      }, 80);
+    }, { passive: true });
+
+    if (prev) prev.addEventListener('click', function () { go(index - 1); });
+    if (next) next.addEventListener('click', function () { go(index + 1); });
+
+    root.setAttribute('tabindex', '0');
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(index - 1);
+      if (e.key === 'ArrowRight') go(index + 1);
+    });
+
+    slides.forEach(function (s) {
+      var img = s.querySelector('img');
+      if (img) {
+        if (img.complete && img.naturalWidth) syncHeight();
+        else img.addEventListener('load', syncHeight);
+      }
+    });
+
+    window.addEventListener('resize', syncHeight);
+    syncHeight();
+  }
+
+  // 卡片流里的轮播不初始化（只显示第一张图）；其它位置的轮播直接初始化
+  document.querySelectorAll('.carousel').forEach(function (root) {
+    if (!root.closest('.spots')) initCarousel(root);
+  });
+
+  // 4) 两列卡片：加“多图”角标 + 点击打开详情弹层
+  var modal = document.getElementById('modal');
+  var modalBody = document.getElementById('modal-body');
+  var modalScroll = document.getElementById('modal-scroll');
+
+  function openModal(card) {
+    if (!modal || !modalBody) return;
+
+    modalBody.innerHTML = '';
+    var clone = card.cloneNode(true);
+    clone.classList.add('spot--detail');
+    clone.classList.remove('is-hidden');
+    clone.removeAttribute('role');
+    clone.removeAttribute('tabindex');
+    modalBody.appendChild(clone);
+
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    if (modalScroll) modalScroll.scrollTop = 0;
+
+    clone.querySelectorAll('.carousel').forEach(initCarousel);
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    setTimeout(function () {
+      if (!modal.classList.contains('is-open') && modalBody) modalBody.innerHTML = '';
+    }, 200);
+  }
+
+  document.querySelectorAll('.spots > .spot').forEach(function (card) {
+    var slides = card.querySelectorAll('.carousel__slide');
+    if (slides.length > 1) {
+      var fig = card.querySelector('.spot__cover');
+      if (fig) {
+        var badge = document.createElement('span');
+        badge.className = 'card-count';
+        badge.textContent = slides.length + ' 图';
+        fig.appendChild(badge);
+      }
+    }
+
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+
+    card.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) return;
+      openModal(card);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openModal(card);
+      }
+    });
+  });
+
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-modal-close]')) closeModal();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) closeModal();
+  });
 })();
