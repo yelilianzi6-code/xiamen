@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225l" />
+  <link rel="stylesheet" href="css/style.css?v=20261225m" />
 </head>
 <body>
 
@@ -13,7 +13,7 @@
   <header class="hero">
     <div class="hero__inner">
       <h1 class="hero__title">厦门<span>游玩</span></h1>
-      <p class="hero__sub">六个地方，一半看海，一半闲逛。</p>
+      <p class="hero__sub">看海、闲逛、拍照、吃点好的。</p>
       <ul class="hero__meta">
         <li><strong>12</strong> 个地方</li>
         <li><strong>10</strong> 个免费</li>
@@ -312,6 +312,12 @@
           <div class="carousel__track" data-carousel-track>
             <div class="carousel__slide">
               <img src="img/shangli-1.webp" alt="上李水库大片草坪" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/shangli-2.webp" alt="上李水库附近的山海步道日落" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/shangli-3.webp" alt="上李水库与海边日落" loading="lazy" decoding="async" />
             </div>
           </div>
           <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
@@ -668,7 +674,19 @@
 
       <!-- 11 SM商圈 -->
       <article class="spot" data-tags="free stroll">
-        <figure class="spot__cover spot__cover--placeholder"></figure>
+        <figure class="spot__cover carousel" aria-label="SM商圈照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/sm-1.webp" alt="SM商圈四期室内" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/sm-2.webp" alt="SM商圈夜景与天桥" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
+        </figure>
         <div class="spot__head">
           <span class="spot__num">11</span>
           <div class="spot__badges">
@@ -788,6 +806,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225l"></script>
+  <script src="js/main.js?v=20261225m"></script>
 </body>
 </html>
