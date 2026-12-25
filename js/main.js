@@ -98,3 +98,50 @@
     });
   });
 })();
+
+//3)图片轮播：左右按钮 +指示点 +手指滑动（原生 scroll-snap）
+(function () {
+ document.querySelectorAll('.carousel').forEach(function (root) {
+ var track = root.querySelector('.carousel__track');
+ var slides = track ? track.querySelectorAll('.carousel__slide') : [];
+ var dotsWrap = root.querySelector('[data-carousel-dots]');
+ var prev = root.querySelector('.carousel__btn--prev');
+ var next = root.querySelector('.carousel__btn--next');
+ if (!track || slides.length ===0) return;
+ var index =0;
+ var scrollTimer = null;
+ slides.forEach(function (_, i) {
+ var dot = document.createElement('button');
+ dot.type = 'button';
+ dot.className = 'carousel__dot' + (i ===0 ? ' is-active' : '');
+ dot.setAttribute('aria-label', '第 ' + (i +1) + '张');
+ dot.addEventListener('click', function () { go(i); });
+ if (dotsWrap) dotsWrap.appendChild(dot);
+ });
+ function update() {
+ if (!dotsWrap) return;
+ dotsWrap.querySelectorAll('.carousel__dot').forEach(function (d, i) {
+ d.classList.toggle('is-active', i === index);
+ });
+ }
+ function go(i) {
+ index = (i + slides.length) % slides.length;
+ track.scrollTo({ left: track.clientWidth * index, behavior: 'smooth' });
+ update();
+ }
+ track.addEventListener('scroll', function () {
+ clearTimeout(scrollTimer);
+ scrollTimer = setTimeout(function () {
+ var i = Math.round(track.scrollLeft / track.clientWidth);
+ if (i !== index) { index = i; update(); }
+ },80);
+ }, { passive: true });
+ if (prev) prev.addEventListener('click', function () { go(index -1); });
+ if (next) next.addEventListener('click', function () { go(index +1); });
+ root.setAttribute('tabindex', '0');
+ root.addEventListener('keydown', function (e) {
+ if (e.key === 'ArrowLeft') go(index -1);
+ if (e.key === 'ArrowRight') go(index +1);
+ });
+ });
+})();
