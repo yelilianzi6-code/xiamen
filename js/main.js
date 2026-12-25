@@ -208,8 +208,26 @@
   var modalBody = document.getElementById('modal-body');
   var modalScroll = document.getElementById('modal-scroll');
 
+  // 用真实可视高度（visualViewport）约束弹层高度，避免 iOS Safari 切回后工具栏变化把弹层顶部顶出屏幕
+  function syncModalHeight() {
+    var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    if (h > 0) document.documentElement.style.setProperty('--modal-vh', h + 'px');
+  }
+
+  window.addEventListener('resize', syncModalHeight);
+  window.addEventListener('orientationchange', syncModalHeight);
+  window.addEventListener('pageshow', syncModalHeight);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncModalHeight);
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) syncModalHeight();
+  });
+
   function openModal(card) {
     if (!modal || !modalBody) return;
+
+    syncModalHeight();
 
     modalBody.innerHTML = '';
     var clone = card.cloneNode(true);
