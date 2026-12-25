@@ -113,6 +113,8 @@
     var next = root.querySelector('.carousel__btn--next');
     if (!track || slides.length === 0) return;
 
+    if (slides.length < 2) root.classList.add('carousel--single');
+
     var index = 0;
     var scrollTimer = null;
 

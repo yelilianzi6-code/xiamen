@@ -836,3 +836,7 @@ body.modal-open { overflow: hidden; }
   .modal__panel { max-height: 94vh; border-radius: 20px 20px 12px 12px; }
   .modal__close { top: 18px; right: 18px; }
 }
+
+/* 只有一张图的轮播：隐藏箭头和圆点 */
+.carousel--single .carousel__btn,
+.carousel--single .carousel__dots { display: none; }

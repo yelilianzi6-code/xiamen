@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>厦门游玩 · 给朋友的私藏清单</title>
   <meta name="description" content="拍飞机、鼓浪屿、厦门大学、沙坡尾、黄厝海滩……写给要来厦门的朋友。" />
-  <link rel="stylesheet" href="css/style.css?v=20261225e" />
+  <link rel="stylesheet" href="css/style.css?v=20261225f" />
 </head>
 <body>
 
@@ -302,8 +302,15 @@
 
       <!-- 05 上李水库 -->
       <article class="spot" data-tags="free photo">
-        <figure class="spot__cover spot__cover--photo">
-          <img src="img/shangli-1.webp" alt="上李水库大片草坪" loading="lazy" decoding="async" />
+        <figure class="spot__cover carousel" aria-label="上李水库照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/shangli-1.webp" alt="上李水库大片草坪" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">05</span>
@@ -330,8 +337,15 @@
 
       <!-- 06 狂荒之地 -->
       <article class="spot" data-tags="paid photo">
-        <figure class="spot__cover spot__cover--photo">
-          <img src="img/kuanghuang-1.webp" alt="狂荒之地 WILD WOOD 艺术装置" loading="lazy" decoding="async" />
+        <figure class="spot__cover carousel" aria-label="狂荒之地照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/kuanghuang-1.webp" alt="狂荒之地 WILD WOOD 艺术装置" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">06</span>
@@ -366,8 +380,30 @@
 
       <!-- 07 厦门大学 -->
       <article class="spot" data-tags="free photo stroll">
-        <figure class="spot__cover spot__cover--placeholder">
-          <!-- 之后把图片放到 img/ 目录，把下面 img 的 src 改成对应文件名，并删掉 placeholder 类 -->
+        <figure class="spot__cover carousel" aria-label="厦门大学照片，可左右滑动">
+          <div class="carousel__track" data-carousel-track>
+            <div class="carousel__slide">
+              <img src="img/xmu-1.webp" alt="厦门大学建南大礼堂与上弦场" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/xmu-2.webp" alt="上弦场《一起来看流星雨》剧照" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/xmu-3.webp" alt="芙蓉湖与嘉庚楼群" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/xmu-4.webp" alt="嘉庚建筑与校园林荫道" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/xmu-5.webp" alt="上弦场《一起来看流星雨》剧照" loading="lazy" decoding="async" />
+            </div>
+            <div class="carousel__slide">
+              <img src="img/xmu-6.webp" alt="芙蓉湖畔雕塑与剧照" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="上一张">‹</button>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="下一张">›</button>
+          <div class="carousel__dots" data-carousel-dots></div>
         </figure>
         <div class="spot__head">
           <span class="spot__num">07</span>
@@ -532,8 +568,7 @@
 
       <!-- 11 SM商圈 -->
       <article class="spot" data-tags="free stroll">
-        <figure class="spot__cover spot__cover--placeholder">
-        </figure>
+        <figure class="spot__cover spot__cover--placeholder"></figure>
         <div class="spot__head">
           <span class="spot__num">11</span>
           <div class="spot__badges">
@@ -641,6 +676,6 @@
   <!-- 复制提示 toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=20261225e"></script>
+  <script src="js/main.js?v=20261225f"></script>
 </body>
 </html>
