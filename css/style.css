@@ -539,10 +539,9 @@ a:hover { color: var(--sea-deep); border-bottom-color: var(--sea-deep); }
  overflow-x: auto;
  overflow-y: hidden;
  scroll-snap-type: x mandatory;
- scroll-behavior: smooth;
+ scroll-behavior: auto;
  -webkit-overflow-scrolling: touch;
  scrollbar-width: none;
- transition: height .25s ease;
 }
 
 .carousel__track::-webkit-scrollbar { display: none; }
@@ -878,4 +877,31 @@ body.modal-open { overflow: hidden; }
     border-radius: 20px;
   }
   .modal__close { top: 12px; right: 12px; }
+}
+
+/* ============ 图片加载占位 ============ */
+.carousel__slide {
+  position: relative;
+  background: var(--sand-deep);
+}
+
+.carousel__slide::before {
+  content: "图片加载中…";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-mute);
+  font-size: 13px;
+  letter-spacing: .06em;
+  background: var(--sand-deep);
+}
+
+.carousel__slide.is-loaded::before { content: none; }
+
+.carousel__slide img {
+  position: relative;
+  z-index: 1;
 }

@@ -184,9 +184,15 @@
 
     slides.forEach(function (s) {
       var img = s.querySelector('img');
-      if (img) {
-        if (img.complete && img.naturalWidth) syncHeight();
-        else img.addEventListener('load', syncHeight);
+      if (!img) return;
+      var onLoad = function () {
+        s.classList.add('is-loaded');
+        syncHeight();
+      };
+      if (img.complete && img.naturalWidth) onLoad();
+      else {
+        img.addEventListener('load', onLoad);
+        img.addEventListener('error', onLoad);
       }
     });
 
@@ -202,6 +208,72 @@
   document.querySelectorAll('.carousel').forEach(function (root) {
     if (!root.closest('.spots')) initCarousel(root);
   });
+
+  // 3.5) 页面打开后在后台预加载全部图片（低优先级、限并发）；打开详情时把该组图片提到最优先
+  (function () {
+    document.querySelectorAll('.carousel__slide img').forEach(function (img) {
+      var slide = img.closest('.carousel__slide');
+      if (!slide) return;
+      var mark = function () { slide.classList.add('is-loaded'); };
+      if (img.complete && img.naturalWidth) mark();
+      else img.addEventListener('load', mark);
+    });
+  })();
+
+  var imagePreloader = (function () {
+    var queue = [];
+    var seen = {};
+    document.querySelectorAll('.spots .carousel__slide img').forEach(function (img) {
+      var src = img.getAttribute('src');
+      if (src && !seen[src]) {
+        seen[src] = true;
+        queue.push(src);
+      }
+    });
+
+    var loading = {};
+    var loaded = {};
+    var active = 0;
+    var MAX = 4;
+
+    function start(url, high) {
+      if (!url || loaded[url] || loading[url]) return;
+      var i = queue.indexOf(url);
+      if (i > -1) queue.splice(i, 1);
+      loading[url] = true;
+      active++;
+      var im = new Image();
+      if ('fetchPriority' in im) im.fetchPriority = high ? 'high' : 'low';
+      var done = function () {
+        active--;
+        loading[url] = false;
+        loaded[url] = true;
+        pump();
+      };
+      im.onload = done;
+      im.onerror = done;
+      im.src = url;
+    }
+
+    function pump() {
+      while (active < MAX && queue.length > 0) start(queue[0], false);
+    }
+
+    function prioritize(urls) {
+      urls.forEach(function (u) {
+        if (!loaded[u] && !loading[u]) start(u, true);
+      });
+    }
+
+    function begin() {
+      setTimeout(pump, 300);
+    }
+
+    if (document.readyState === 'complete') begin();
+    else window.addEventListener('load', begin);
+
+    return { prioritize: prioritize };
+  })();
 
   // 4) 两列卡片：加“多图”角标 + 点击打开详情弹层
   var modal = document.getElementById('modal');
@@ -235,9 +307,12 @@
     clone.classList.remove('is-hidden');
     clone.removeAttribute('role');
     clone.removeAttribute('tabindex');
-    // 弹层打开时立即加载整组图片，便于算出最高图片的高度
+    // 弹层打开时立即加载整组图片（并把这组图片提到预加载队列的最前面）
+    var modalUrls = [];
     clone.querySelectorAll('img').forEach(function (img) {
       img.setAttribute('loading', 'eager');
+      var src = img.getAttribute('src');
+      if (src) modalUrls.push(src);
     });
     modalBody.appendChild(clone);
 
@@ -247,6 +322,11 @@
     if (modalScroll) modalScroll.scrollTop = 0;
 
     clone.querySelectorAll('.carousel').forEach(initCarousel);
+    // 每次都从第一张开始，且不做任何滑动动画
+    var firstTrack = clone.querySelector('.carousel__track');
+    if (firstTrack) firstTrack.scrollLeft = 0;
+
+    imagePreloader.prioritize(modalUrls);
   }
 
   function closeModal() {
